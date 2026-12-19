@@ -16,7 +16,7 @@ import uuid
 from typing import Optional, TypedDict
 
 from dotenv import load_dotenv
-from langchain_anthropic import ChatAnthropic
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
@@ -47,9 +47,10 @@ os.environ.pop("LANGCHAIN_API_KEY", None)
 
 # Reads ANTHROPIC_API_KEY from the environment (.env). Override the model with
 # ANTHROPIC_MODEL in .env, e.g. a smaller/cheaper Claude model.
-llm = ChatAnthropic(
-    model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
-    max_tokens=2048,
+llm = ChatGoogleGenerativeAI(
+    model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+    google_api_key=os.getenv("GEMINI_API_KEY"),
+    max_output_tokens=2048,
 )
 
 REQUIRED_FIELDS = ["title", "company", "location", "exp", "work_mode"]

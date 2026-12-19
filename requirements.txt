@@ -1,6 +1,6 @@
 langgraph
 langgraph-checkpoint-sqlite
-langchain-anthropic
+langchain-google-genai
 python-dotenv
 requests
 pymongo
