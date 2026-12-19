@@ -140,7 +140,7 @@ def request_missing_info(state: JDState) -> dict:
     parsed = {**state["parsed"], field: str(reply).strip()}
     return {
         "parsed": parsed,
-        "missing_fields": state["missing_fields"][1:],
+        "missing_fields": state["missing_fields"][1:] if str(reply).strip() else state["missing_fields"],
         "missing_info_attempts": state.get("missing_info_attempts", 0) + 1,
         "log": _log(state, f"request_missing_info: got '{field}' from the recruiter"),
     }

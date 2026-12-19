@@ -184,9 +184,9 @@ function addMessage(role, text, extraClass) {
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const message = input.value.trim();
-  if (!message) return;
+  if (!message && !currentThreadId) return;
 
-  addMessage("user", message);
+  addMessage("user", message || "(Empty answer)");
   input.value = "";
   sendBtn.disabled = true;
 
